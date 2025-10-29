@@ -1,0 +1,16 @@
+<div class="login-container">
+  <div *ngIf="currentUser$ | async as user">
+    <h1 class="page-title">Perfil de {{ user.nombre }}</h1>
+
+    <div class="profile-details">
+      <p><strong>Tipo de Cuenta:</strong> {{ user.tipo }}</p>
+      <p><strong>Nombre:</strong> {{ user.nombre }}</p>
+
+      </div>
+  </div>
+
+  <div *ngIf="!(currentUser$ | async)">
+    <h1 class="page-title">Acceso Denegado</h1>
+    <p>Necesitas iniciar sesión para ver tu perfil.</p>
+  </div>
+</div>

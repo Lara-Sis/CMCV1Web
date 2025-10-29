@@ -1,0 +1,295 @@
+/* Contenedor (el mismo que en el layout) */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 1. Banner Promocional (Color Mamey Claro) */
+.promo-banner {
+  background-color: #FFCF71; /* Color Mamey Claro  */
+  color: #333;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+}
+
+/* 2. Layout del Catálogo (Flexbox) */
+.catalog-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* 3. Sidebar de Filtros */
+.filters-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  align-self: flex-start; /* Para que no se estire */
+}
+
+.filters-sidebar h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.filters-sidebar h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.filter-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.filter-nav a {
+  font-family: 'Tahoma', sans-serif;
+  text-decoration: none;
+  color: #333;
+  padding: 4px 0;
+}
+.filter-nav a:hover {
+  color: #C75D2C; /* Naranja Tostado */
+}
+
+/* 4. Contenido Principal */
+.main-catalog {
+  flex-grow: 1; /* Ocupa el resto del espacio */
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 5px 15px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  padding: 10px 0;
+  font-size: 16px;
+  font-family: 'Tahoma', sans-serif;
+}
+
+.search-bar .material-symbols-outlined {
+  color: #777;
+}
+
+/* Rejilla de Productos */
+.product-grid {
+  display: grid;
+  /* Crea 3 columnas de tamaño similar */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px;
+}
+
+/* --- Tarjeta de Producto (Basado en tu Guía) --- */
+.product-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* Para que la imagen no se salga */
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image {
+  height: 180px;
+  background-color: #f0f0f0; /* Color temporal para la imagen */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-family: 'Tahoma', sans-serif;
+}
+
+.product-info {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-name {
+  font-family: 'Montserrat', sans-serif; /* */
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.product-desc {
+  font-family: 'Tahoma', sans-serif; /* */
+  font-size: 14px;
+  color: #777;
+  flex-grow: 1; /* Empuja el precio hacia abajo */
+  margin: 0 0 10px 0;
+}
+
+.product-price {
+  font-family: 'Tahoma', sans-serif; /* */
+  font-weight: 700; /* Bold */
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Botón CTA (Naranja Tostado) */
+.btn-cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif; /* */
+  font-weight: 500;
+  color: white;
+  background-color: #C75D2C; /* Naranja Tostado [cite: 1328] */
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cta:hover {
+  background-color: #b35427; /* Más oscuro */
+}
+
+.product-image-link,
+.product-name-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-name-link:hover .product-name {
+  color: #C75D2C; /* Naranja Tostado */
+}
+
+/* Ajuste para el botón CTA */
+.btn-cta {
+  border: none; /* Para que parezca un botón normal */
+  cursor: pointer;
+}
+
+/* --- Estilos para Búsqueda y Filtros Responsive (NUEVO) --- */
+
+/* Botón de Lupa en Barra de Búsqueda */
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 5px;
+}
+.search-button img {
+  height: 24px;
+  width: 24px;
+}
+.search-bar .material-symbols-outlined {
+  display: none; /* Oculta el ícono de Google anterior */
+}
+
+/* --- Lógica del Filtro Desplegable --- */
+
+/* Botón de "Mostrar Filtros" (Hamburguesa) */
+.filter-toggle {
+  display: none; /* Oculto en PC */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-toggle img {
+  height: 20px;
+  width: 20px;
+}
+
+/* Encabezado del filtro (con el botón 'X') */
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.filter-header h3 {
+  margin: 0;
+}
+.close-btn {
+  display: none; /* Oculto en PC */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+.close-btn img {
+  height: 24px;
+  width: 24px;
+}
+
+
+/* --- Media Query (La Magia Responsive) --- */
+/* Estilos para pantallas de 900px o menos (tablets y móviles) */
+@media (max-width: 900px) {
+  
+  /* Muestra el botón de "Mostrar Filtros" */
+  .filter-toggle {
+    display: flex;
+  }
+  
+  /* Oculta la barra de filtros por defecto */
+  .filters-sidebar {
+    position: fixed; /* Se superpone a la página */
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1000; /* Por encima de todo */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    
+    /* Efecto de deslizamiento */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+  }
+
+  /* Cuando tiene la clase .open, se muestra */
+  .filters-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Muestra el botón 'X' (cerrar) */
+  .close-btn {
+    display: block;
+  }
+
+  /* La rejilla de productos ahora es de 2 columnas */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Para móviles muy pequeños, 1 columna */
+@media (max-width: 500px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

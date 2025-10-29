@@ -1,0 +1,73 @@
+<div class="container">
+  
+  <div class="promo-banner">
+    ¡Ofertas Especiales! 10% de descuento en guitarras Fender.
+  </div>
+
+  <button class="filter-toggle" (click)="toggleFilter(true)">
+    <img src="icons/menu.png" alt="Filtros">
+    Mostrar Filtros
+  </button>
+
+  <div class="catalog-layout">
+    
+    <aside class="filters-sidebar" [class.open]="isFilterOpen">
+      
+      <div class="filter-header">
+        <h3>Filtrar por</h3>
+        <button class="close-btn" (click)="toggleFilter(false)">
+          <img src="icons/cerrar.png" alt="Cerrar">
+        </button>
+      </div>
+
+      <h4>Categoría</h4>
+      <nav class="filter-nav">
+        <a href="#">Guitarras</a>
+        <a href="#">Bajos</a>
+        <a href="#">Teclados</a>
+        <a href="#">Baterías</a>
+      </nav>
+      
+      <h4>Marca</h4>
+      <nav class="filter-nav">
+        <a href="#">Fender</a>
+        <a href="#">Yamaha</a>
+        <a href="#">Ibanez</a>
+        <a href="#">Hohner</a>
+      </nav>
+    </aside>
+    
+    <main class="main-catalog">
+      
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar por producto, marca o categoría...">
+        <button class="search-button" aria-label="Buscar">
+          <img src="icons/lupa.png" alt="Buscar">
+        </button>
+      </div>
+      
+      <div class="product-grid">
+        
+        <div class="product-card" *ngFor="let p of productos">
+          
+          <a [routerLink]="['/producto', p.sku]" class="product-image-link">
+            <div class="product-image">
+              </div>
+          </a>
+    
+          <div class="product-info">
+            <a [routerLink]="['/producto', p.sku]" class="product-name-link">
+              <h4 class="product-name">{{ p.producto }}</h4>
+            </a>
+            <p class="product-desc">Sonido clásico y cálido, ideal para son huasteco y trova.</p>
+            <div class="product-price">{{ p.precio | currency }}</div>
+            <button class="btn btn-cta" (click)="agregarAlCarrito(p)">
+              Añadir al Carrito
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

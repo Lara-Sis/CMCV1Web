@@ -1,0 +1,40 @@
+/* --- Estilo para botón "Agregar" con ícono --- */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Espacio entre ícono y texto */
+}
+
+.btn-primary img {
+  height: 18px;
+  width: 18px;
+}
+
+/* --- Estilos para botones de tabla (Solo Ícono) --- */
+.btn-icon {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-icon img {
+  height: 20px;
+  width: 20px;
+  display: block;
+}
+
+.btn-icon.btn-edit:hover {
+  background-color: #CFD8DC; /* Un gris más claro */
+}
+
+.btn-icon.btn-delete:hover {
+  background-color: #FFCDD2; /* Un rojo más claro */
+}
+
+/* Elimina el fondo de los botones de texto anteriores */
+.btn-edit, .btn-delete {
+  background-color: transparent;
+}

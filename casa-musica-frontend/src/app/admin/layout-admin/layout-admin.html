@@ -1,0 +1,36 @@
+<div class="sidebar">
+  <div class="logo">
+    Casa de Música (Admin)
+  </div>
+
+  <nav>
+  <a routerLink="dashboard" 
+     routerLinkActive="active" 
+     [routerLinkActiveOptions]="{exact: true}">
+
+    <span class="icon">📈</span> 
+    Dashboard
+  </a>
+
+  <a routerLink="inventario" routerLinkActive="active">
+    <img src="icons/inventario.png" alt="Inventario" class="icon-img">
+    Inventario
+  </a>
+  <a routerLink="reportes" routerLinkActive="active">
+  <img src="icons/reporte.png" alt="Reportes" class="icon-img">
+  Reportes
+</a>
+</nav>
+<div class="footer-sidebar">
+  <button (click)="logout()" class="btn-logout-icon" title="Cerrar Sesión">
+    <img src="icons/cerrarsesion.png" alt="Cerrar Sesión">
+  </button>
+</div>
+
+</div>
+
+<div class="main-content">
+
+  <router-outlet></router-outlet>
+
+</div>

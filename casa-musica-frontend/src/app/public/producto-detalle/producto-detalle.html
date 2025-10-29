@@ -1,0 +1,35 @@
+<div class="container">
+  <div *ngIf="producto" class="detail-layout">
+
+    <div class="product-gallery">
+      <div class="main-image">
+        (Imagen Principal)
+      </div>
+    </div>
+
+    <div class="product-details">
+      <h1 class="product-title">{{ producto.producto }}</h1>
+      <span class="product-sku">SKU: {{ producto.sku }}</span>
+
+      <div class="product-price-detail">{{ producto.precio | currency }}</div>
+
+      <p class="product-description">
+        Sonido clásico y cálido, ideal para son huasteco y trova. Lorem ipsum dolor sit amet, 
+        consectetur adipiscing elit. Praesent vitae eros eget tellus tristique bibendum. 
+        Donec rutrum sed sem quis venenatis.
+      </p>
+
+      <div class="product-actions">
+          <button class="btn btn-cta-large" (click)="agregarAlCarrito()">
+        Añadir al Carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!producto">
+    <h1 class="page-title">Producto no encontrado</h1>
+    <p>El producto que buscas no existe.</p>
+    <a routerLink="/" class="btn btn-cta">Volver al Catálogo</a>
+  </div>
+</div>

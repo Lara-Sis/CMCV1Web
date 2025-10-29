@@ -1,0 +1,38 @@
+<h1 class="page-title">Gestión de Inventario</h1>
+
+<div class="header-actions">
+  <a routerLink="nuevo" class="btn btn-primary">
+    <img src="icons/agregarempleado.png" alt="">
+    Agregar Nuevo Producto
+  </a>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Producto</th>
+        <th>Stock</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.sku }}</td>
+        <td>{{ p.producto }}</td>
+        <td>{{ p.stock }}</td>
+        <td>{{ p.precio | currency }}</td>
+        <td class="acciones">
+          <a [routerLink]="['editar', p.sku]" class="btn-icon btn-edit" title="Editar">
+            <img src="icons/editar.png" alt="Editar">
+          </a>
+          <button class="btn-icon btn-delete" title="Eliminar">
+            <img src="icons/eliminar.png" alt="Eliminar">
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

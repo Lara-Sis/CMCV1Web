@@ -1,0 +1,48 @@
+<div class="container">
+  <h1 class="page-title">Tu Carrito de Compras</h1>
+
+  <div *ngIf="(cartItems$ | async) as items; else carritoVacio" class="cart-layout">
+
+    <div class="cart-items">
+      <div *ngFor="let item of items" class="cart-item">
+        <div class="item-image"></div>
+        <div class="item-details">
+          <h4 class="item-name">{{ item.producto }}</h4>
+          <span class="item-sku">SKU: {{ item.sku }}</span>
+          </div>
+        <div class="item-price">{{ item.precio | currency }}</div>
+        <div class="item-quantity">
+          Cant: {{ item.cantidad }}
+        </div>
+        <div class="item-total">
+          {{ (item.precio * item.cantidad) | currency }}
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Resumen del Pedido</h3>
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span>$ (calculado)</span> </div>
+      <div class="summary-row">
+        <span>Envío:</span>
+        <span>$ (calculado)</span>
+      </div>
+      <div class="summary-total">
+        <span>Total:</span>
+        <span>$ (calculado)</span>
+      </div>
+      <button class="btn btn-cta-large">Proceder al Pago</button>
+    </div>
+
+  </div>
+
+  <ng-template #carritoVacio>
+    <div class="empty-cart">
+      <p>Tu carrito de compras está vacío.</p>
+      <a routerLink="/" class="btn btn-cta">Volver al Catálogo</a>
+    </div>
+  </ng-template>
+
+</div>

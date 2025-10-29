@@ -1,0 +1,44 @@
+.hero-banner {
+  background-color: #333; /* Un fondo oscuro para el banner */
+  /* Si tuvieras una imagen de fondo, iría aquí */
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.hero-banner h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.hero-banner p {
+  font-family: 'Tahoma', sans-serif;
+  font-size: 20px;
+  margin: 10px 0 30px 0;
+}
+
+.btn-cta {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: white;
+  background-color: #C75D2C; /* Naranja Tostado */
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 18px;
+  transition: background-color 0.2s ease;
+}
+.btn-cta:hover {
+  background-color: #b35427;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}

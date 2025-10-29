@@ -1,0 +1,47 @@
+/* En: src/app/admin/dashboard/dashboard.css */
+
+/* Estilo del Título H1 */
+.page-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; /* Bold */
+  font-size: 36px;
+  color: #333; /* Un gris oscuro para el texto */
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* Contenedor de las tarjetas */
+.kpi-container {
+  display: flex;
+  gap: 20px; /* Espacio entre tarjetas */
+  margin-bottom: 30px;
+}
+
+/* Estilo de la Tarjeta de Datos */
+.kpi-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra sutil */
+  padding: 20px 24px;
+  flex: 1; /* Hace que todas las tarjetas crezcan por igual */
+}
+
+.kpi-label {
+  font-family: 'Tahoma', sans-serif; /* */
+  font-size: 16px;
+  color: #535c66; [cite_start]/* Gris de tu paleta [cite: 1334] */
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-family: 'Montserrat', sans-serif; /* */
+  font-weight: 700; /* Bold */
+  font-size: 32px;
+  color: #333;
+}
+
+/* Estilo especial para la tarjeta de alerta */
+.kpi-card.low-stock .kpi-value {
+  /* Usamos un color rojo/naranja de tu paleta */
+  color: #C75D2C; 
+}
